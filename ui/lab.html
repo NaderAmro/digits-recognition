@@ -1,0 +1,124 @@
+<div class="lab">
+  <header class="mast">
+    <div class="wrap nav">
+      <div class="brand"><!--mark-->DigitLab</div>
+      <div class="tabs" role="tablist" aria-label="DigitLab views">
+        <button role="tab" id="tab-draw" aria-selected="true" aria-controls="draw">
+          <svg class="icon" viewBox="0 0 24 24"><path d="m14 5 5 5M4 15l-1 6 6-1L21 8a2 2 0 0 0 0-3l-2-2a2 2 0 0 0-3 0Z"/></svg>
+          Recognizer
+        </button>
+        <button role="tab" id="tab-stats" aria-selected="false" aria-controls="stats" tabindex="-1">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 3v17a1 1 0 0 0 1 1h17M8 16v-4m5 4V5m5 11V9"/></svg>
+          Model Performance
+        </button>
+      </div>
+      <span class="ready"><i></i>Model ready</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section role="tabpanel" id="draw" aria-labelledby="tab-draw">
+      <div class="intro">
+        <div>
+          <h1>Digit recognizer</h1>
+          <p>Draw a single digit from 0 to 9 and let the CNN guess it.</p>
+        </div>
+        <button id="random" class="secondary">
+          <svg class="icon" viewBox="0 0 24 24"><g transform="rotate(-12 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3.2" d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></g></svg>
+          Random Test Digit
+        </button>
+      </div>
+      <div class="workspace">
+        <article class="panel board">
+          <div class="panel-head">
+            <h2>
+              <svg class="icon" viewBox="0 0 24 24"><path d="m15 5 4 4M5 15l-1 5 5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0ZM4 20H2m11 0h8"/></svg>
+              Drawing board
+            </h2>
+            <div class="tools">
+              <button id="undo" disabled title="Undo last stroke (Ctrl+Z)">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h11a7 7 0 0 1 7 7v2"/></svg>
+                Undo
+              </button>
+              <span></span>
+              <button id="clear" disabled>
+                <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"/></svg>
+                Clear
+              </button>
+            </div>
+          </div>
+          <div id="paper">
+            <canvas id="ink" width="560" height="560" aria-label="Draw one digit here using a mouse, pen or touch"></canvas>
+            <svg id="hint" aria-hidden="true" viewBox="0 0 190 117" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="translate(6 12) rotate(-7 87 18)">
+                <path d="M10 7 5 35M3 10Q18 1 23 9T18 28Q10 36 2 35M25 35l4-16-1 10q6-13 12-10M53 21q-5-6-12 4t0 10q6-1 11-14-6 22 3 12M61 19q-5 29 7 5-1 15 6 8t5-15"/>
+                <path d="M96 34q9-37 6-31t-6 30q14-26 11-5-1 11 5 4M115 28q12-3 10-8t-9 1q-8 17 4 13l8-5M130 34l4-16-1 9q6-12 11-9M145 28q14-4 11-9t-9 3q-7 16 6 11l8-5"/>
+              </g>
+              <path d="M142 62c2 28-48 35-47 17 1-16 43-4 3 16-13 6-33 7-46 5m9-11-12 10 11 12" stroke-width="3"/>
+            </svg>
+            <span id="sample-tag" hidden>MNIST test digit</span>
+            <span id="brush-tip" hidden></span>
+            <span id="notice" role="status" hidden></span>
+          </div>
+          <div class="brush">
+            <label for="size">
+              <svg class="icon" viewBox="0 0 24 24"><path d="m9 12 9-10a2.5 2.5 0 0 1 3 3l-9 10M10 13c-4-2-5 1-6 4-.3 2-2 3-2 3s9 2 10-4q0-2-2-3Z"/></svg>
+              Brush size
+            </label>
+            <input id="size" type="range" min="8" max="52" value="28" step="1" aria-label="Brush size in pixels">
+            <output id="size-value" for="size">28 px</output>
+          </div>
+          <button class="primary" id="guess">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M10 4c1 6 2 8 8 9-6 1-7 3-8 9-1-6-2-8-8-9 6-1 7-3 8-9ZM19 1v7m-3.5-3.5h7M20 17v4m-2-2h4"/></svg>
+            <span>Guess the Number</span>
+          </button>
+        </article>
+        <article class="panel prediction">
+          <div class="panel-head">
+            <h2>
+              <svg class="icon" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"/><circle cx="12" cy="12" r="4"/></svg>
+              Prediction
+            </h2>
+            <span id="truth" hidden></span>
+          </div>
+          <div class="result" aria-live="polite" aria-atomic="true">
+            <div class="digit" id="digit" aria-label="No prediction">?</div>
+            <div class="confidence">
+              <strong id="percent">—</strong>
+              <span>Confidence</span>
+            </div>
+            <!--mascot-->
+          </div>
+          <h3>Class probabilities</h3>
+          <ol id="scores" start="0" aria-label="Probability for each digit"><!--scores--></ol>
+        </article>
+      </div>
+      <article class="panel inspect">
+        <div class="panel-head">
+          <h2>
+            <svg class="icon" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+            What the CNN sees
+          </h2>
+          <span class="shape">28 × 28 px</span>
+        </div>
+        <div class="view-input">
+          <div id="preview"><img hidden alt="Exact 28 by 28 grayscale model input"></div>
+          <div>
+            <h3>Model input</h3>
+            <p id="explanation">Make a guess to see the exact grayscale image sent to the network.</p>
+          </div>
+        </div>
+        <details id="features">
+          <summary>Activation maps<svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p id="map-info">Guess a digit to see the responses of conv1 and conv2.</p>
+          <div id="maps"></div>
+        </details>
+      </article>
+    </section>
+    <section role="tabpanel" id="stats" aria-labelledby="tab-stats" hidden>
+      <div class="intro">
+        <div><h1>Model Performance</h1><p>Saved results for the DigitLab CNN on held-out MNIST digits.</p></div>
+      </div>
+      <!--performance-->
+    </section>
+  </main>
+</div>
